@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEPHORA — Recommended for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,600;1,9..144,480&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF6F1;
+    --card: #FFFFFF;
+    --ink: #241A18;
+    --ink-soft: #8A7B72;
+    --line: #E9DFD3;
+    --black: #1C1210;
+    --tile: #FFFFFF;
+    --accent: #8C2F44;
+    --accent-soft: #F3E3E6;
+    --gold: #B08D57;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header.top {
+    background: var(--black);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 20px -8px rgba(0,0,0,0.35);
+    position: relative;
+    z-index: 5;
+  }
+
+  .logo {
+    color: #fff;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 480;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+  }
+
+  .top-icons {
+    display: flex;
+    gap: 20px;
+    color: #fff;
+    font-size: 18px;
+  }
+
+  .cart-wrap { position: relative; }
+  .cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 999px;
+    padding: 3px 5px;
+    min-width: 15px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .cart-badge.bump { animation: bump 0.3s ease; }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, var(--black) 0%, #2A1D1A 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 72px 32px 88px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.05s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 340;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.15s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 480;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.72);
+    max-width: 440px;
+    margin: 0 0 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.25s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-cta {
+    padding: 14px 28px;
+    background: var(--gold);
+    color: #241A18;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(176,141,87,0.55); }
+
+  .hero-note {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ring-stage {
+    position: relative;
+    height: 340px;
+    perspective: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+  }
+
+  .ring {
+    position: relative;
+    width: 132px;
+    height: 176px;
+    transform-style: preserve-3d;
+    animation: spin 26s linear infinite;
+  }
+  .ring-stage:hover .ring { animation-play-state: paused; }
+
+  @keyframes spin {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+  }
+
+  .ring-item {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.55);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .ring-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ring-floor {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    width: 260px;
+    height: 46px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(176,141,87,0.35), rgba(176,141,87,0) 70%);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .sparkle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    animation: drift 5s ease-in-out infinite;
+  }
+  .sparkle:nth-child(1) { width: 5px; height: 5px; left: 18%; top: 30%; animation-delay: 0.2s; }
+  .sparkle:nth-child(2) { width: 3px; height: 3px; left: 78%; top: 22%; animation-delay: 1.4s; }
+  .sparkle:nth-child(3) { width: 4px; height: 4px; left: 68%; top: 68%; animation-delay: 2.6s; }
+
+  @keyframes drift {
+    0%, 100% { opacity: 0; transform: translateY(0); }
+    50% { opacity: 0.85; transform: translateY(-16px); }
+  }
+
+  @media (max-width: 780px) {
+    .hero-inner { grid-template-columns: 1fr; padding: 56px 24px 64px; }
+    .hero-title, .hero-sub { max-width: 100%; }
+    .ring-stage { height: 260px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring { animation: none; }
+    .sparkle { animation: none; opacity: 0.4; }
+    .hero-eyebrow, .hero-title, .hero-sub, .hero-actions { animation: none; opacity: 1; }
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+  }
+
+  .search-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .field { flex: 1; min-width: 200px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  input:focus { outline: none; border-color: var(--black); }
+
+  button {
+    padding: 13px 26px;
+    background: var(--black);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(17,17,17,0.18), 0 1px 0 rgba(255,255,255,0.06) inset;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+
+  button:hover:not(:disabled) {
+    background: #2a2a2a;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(17,17,17,0.26), 0 1px 0 rgba(255,255,255,0.06) inset;
+  }
+  button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(17,17,17,0.2) inset;
+  }
+  button:disabled { background: #C9C6BE; cursor: not-allowed; box-shadow: none; }
+  button.link {
+    background: none; border: none; padding: 0;
+    color: var(--ink); font-weight: 600; font-size: 13px;
+    text-decoration: underline; cursor: pointer; text-transform: none;
+    letter-spacing: normal; box-shadow: none;
+  }
+  button.link:hover { transform: none; box-shadow: none; background: none; }
+
+  .hint { font-size: 13px; color: var(--ink-soft); margin: 0 0 32px 4px; }
+
+  .session-row { margin-bottom: 28px; }
+  .session-label {
+    font-size: 12px; color: var(--ink-soft); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 10px;
+  }
+  .session-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .session-chip {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--black); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; text-align: center; overflow: hidden;
+    border: 2px solid var(--black);
+  }
+  .session-chip img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .session-empty { font-size: 13px; color: var(--ink-soft); }
+
+  #status { text-align: center; padding: 36px 0; color: var(--ink-soft); font-size: 14px; display: none; }
+  #status.visible { display: block; }
+  #status.error { color: #A32D2D; }
+
+  .results-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--line); padding-bottom: 10px;
+    margin-bottom: 20px; display: none;
+  }
+  .results-head.visible { display: flex; }
+  .results-head h2 { font-size: 17px; font-weight: 700; margin: 0; }
+  .results-head span { font-size: 12px; color: var(--ink-soft); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+    perspective: 1200px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    transform-style: preserve-3d;
+    will-change: transform;
+    box-shadow: 0 1px 2px rgba(17,17,17,0.04), 0 1px 1px rgba(17,17,17,0.03);
+  }
+  .card.tilting { transition: box-shadow 0.35s ease, transform 0.08s linear; }
+  .card:hover {
+    box-shadow:
+      0 30px 50px -14px rgba(17,17,17,0.26),
+      0 10px 20px -8px rgba(17,17,17,0.14),
+      0 1px 2px rgba(17,17,17,0.08);
+    z-index: 2;
+  }
+  .card:active { transition: transform 0.05s ease; }
+  .card:nth-child(1) { animation-delay: 0.02s; }
+  .card:nth-child(2) { animation-delay: 0.06s; }
+  .card:nth-child(3) { animation-delay: 0.10s; }
+  .card:nth-child(4) { animation-delay: 0.14s; }
+  .card:nth-child(5) { animation-delay: 0.18s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px) rotateX(14deg) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+  }
+
+  .card .thumb {
+    height: 150px;
+    background: var(--tile);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    transform: translateZ(24px);
+    position: relative;
+  }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+  .card .glare {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,0.55), rgba(255,255,255,0) 55%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  .card:hover .glare { opacity: 1; }
+  .card:hover .thumb img { transform: scale(1.06); }
+
+  .card .body { padding: 12px 14px 14px; transform: translateZ(14px); }
+  .card .category { font-size: 10px; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; margin-bottom: 4px; }
+  .card .name { font-size: 14px; font-weight: 600; margin-bottom: 8px; line-height: 1.3; }
+  .card .meta { display: flex; justify-content: space-between; align-items: baseline; }
+  .card .price { font-size: 14px; font-weight: 700; }
+  .card .score { font-size: 11px; color: var(--ink-soft); }
+
+  .card .add-to-cart {
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px 0;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .card .add-to-cart:hover { background: var(--black); color: #fff; }
+  .card .add-to-cart:active { transform: scale(0.97); }
+  .card .add-to-cart.added { background: #1e7a3e; border-color: #1e7a3e; color: #fff; }
+
+  .empty-state {
+    text-align: center; padding: 40px 24px; color: var(--ink-soft);
+    border: 1px dashed var(--line); border-radius: 8px; font-size: 14px; line-height: 1.6;
+  }
+
+  footer { background: var(--black); color: rgba(255,255,255,0.65); margin-top: 64px; }
+
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 56px 32px 28px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .footer-brand-name {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 480;
+    font-size: 20px;
+    color: #fff;
+    margin: 0 0 12px;
+  }
+
+  .footer-brand-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.55);
+    max-width: 260px;
+    margin: 0;
+  }
+
+  .footer-col-title {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+
+  .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color 0.15s ease;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-newsletter-form { display: flex; gap: 8px; margin-top: 4px; }
+  .footer-newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+  }
+  .footer-newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+  .footer-newsletter-form button {
+    padding: 10px 16px;
+    background: var(--gold);
+    color: #241A18;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 22px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.02em;
+  }
+
+  .footer-social { display: flex; gap: 14px; }
+  .footer-social a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.15s ease;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  @media (max-width: 780px) {
+    .footer-top { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17,17,17,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+  .modal {
+    background: var(--card);
+    border-radius: 12px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    display: flex;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.4);
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-image {
+    width: 42%;
+    min-width: 220px;
+    background: var(--tile);
+    flex-shrink: 0;
+  }
+  .modal-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .modal-body { padding: 28px 28px 24px; position: relative; flex: 1; }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0;
+    box-shadow: none;
+  }
+  .modal-close:hover { background: var(--line); transform: none; box-shadow: none; }
+
+  .modal-category { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+  .modal-name { font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; padding-right: 30px; }
+  .modal-brand { font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+
+  .modal-price-row {
+    display: flex; align-items: baseline; gap: 14px;
+    padding-bottom: 18px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-price { font-size: 22px; font-weight: 700; }
+  .modal-score { font-size: 12px; color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+
+  .modal-detail-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+  .modal-detail-row span:last-child { color: var(--ink); font-weight: 600; }
+
+  .modal-add-btn { width: 100%; margin-top: 20px; }
+  .modal-add-btn.added { background: #1e7a3e; }
+
+  @media (max-width: 560px) {
+    .modal { flex-direction: column; max-height: 90vh; }
+    .modal-image { width: 100%; height: 220px; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="logo">SEPHORA</div>
+    <div class="top-icons">
+      <span>&#128269;</span>
+      <span>&#9825;</span>
+      <span class="cart-wrap">&#128092;<span id="cartCount" class="cart-badge">0</span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">Personalized beauty</div>
+        <h1 class="hero-title">Picks that feel <em>made for you</em></h1>
+        <p class="hero-sub">Our recommendation engine blends your purchase history with what you're browsing right now, so every shelf looks a little different depending on who's standing in front of it.</p>
+        <div class="hero-actions">
+          <button class="hero-cta" type="button" onclick="document.getElementById('recommend-panel').scrollIntoView({behavior:'smooth', block:'start'})">See my picks</button>
+          <span class="hero-note">Updates live as you browse</span>
+        </div>
+      </div>
+      <div class="ring-stage" id="ringStage">
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="ring" id="heroRing">
+          <div class="ring-item" style="transform: rotateY(0deg) translateZ(220px)"><img src="https://images.unsplash.com/photo-1696025522422-aa9a74e4f3d5?fm=jpg&q=90&w=600&auto=format&fit=crop" alt="" /></div>
+          <div class="ring-item" style="transform: rotateY(60deg) translateZ(220px)"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?fm=jpg&q=90&w=600&auto=format&fit=crop" alt="" /></div>
+          <div class="ring-item" style="transform: rotateY(120deg) translateZ(220px)"><img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?fm=jpg&q=90&w=600&auto=format&fit=crop" alt="" /></div>
+          <div class="ring-item" style="transform: rotateY(180deg) translateZ(220px)"><img src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?fm=jpg&q=90&w=600&auto=format&fit=crop" alt="" /></div>
+          <div class="ring-item" style="transform: rotateY(240deg) translateZ(220px)"><img src="https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1?fm=jpg&q=90&w=600&auto=format&fit=crop" alt="" /></div>
+          <div class="ring-item" style="transform: rotateY(300deg) translateZ(220px)"><img src="https://images.unsplash.com/photo-1643747394944-89b11e7fb616?fm=jpg&q=90&w=600&auto=format&fit=crop" alt="" /></div>
+        </div>
+        <div class="ring-floor"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="search-panel" id="recommend-panel">
+      <div class="field">
+        <label for="userId">Customer ID</label>
+        <input type="text" id="userId" placeholder="e.g. 576802932" value="576802932" />
+      </div>
+      <div class="field">
+        <label for="count">Number of results</label>
+        <input type="number" id="count" min="1" max="20" value="20" />
+      </div>
+      <button id="fetchBtn" onclick="fetchRecommendations()">Show my picks</button>
+      <button class="link" onclick="clearSession()">Clear session</button>
+    </div>
+    <p class="hint">API endpoint: <code>http://127.0.0.1:8000</code> — make sure <code>uvicorn main:app --reload</code> is running.</p>
+
+    <div class="session-row">
+      <div class="session-label">Recently viewed this session</div>
+      <div class="session-chips" id="sessionChips">
+        <span class="session-empty">Click any product below to build your session — recommendations adapt in real time.</span>
+      </div>
+    </div>
+
+    <div id="status"></div>
+
+    <div class="results-head" id="resultsHead">
+      <h2 id="resultsTitle">Recommended for you</h2>
+      <span id="resultsMeta"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-name">Sephora</p>
+          <p class="footer-brand-note">Personalized picks powered by your purchase history and what you're browsing right now.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Shop</p>
+          <ul class="footer-links">
+            <li><a href="#">Skincare</a></li>
+            <li><a href="#">Makeup</a></li>
+            <li><a href="#">Fragrance</a></li>
+            <li><a href="#">New arrivals</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Help</p>
+          <ul class="footer-links">
+            <li><a href="#">Track an order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping info</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Stay in the loop</p>
+          <form class="footer-newsletter-form" onsubmit="return false;">
+            <input type="email" placeholder="Email address" />
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Internal demo · Hybrid session + purchase-history recommendations · Sephora</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+          <a href="#" aria-label="Pinterest">Pinterest</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-image" id="modalImage"></div>
+      <div class="modal-body">
+        <button class="modal-close" type="button" id="modalClose" aria-label="Close">&times;</button>
+        <div class="modal-category" id="modalCategory"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-brand" id="modalBrand"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-score" id="modalScore"></span>
+        </div>
+        <div id="modalDetails"></div>
+        <button class="modal-add-btn" type="button" id="modalAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const API_BASE = "http://127.0.0.1:8000";
+  const SESSION_KEY = "sephora_session_clicks";
+  const CART_KEY = "sephora_cart";
+    const IMAGE_POOLS_DATA = {"pools": {"Beauty / Serum": ["https://images.unsplash.com/photo-1696025522422-aa9a74e4f3d5?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543669178-efd3de4e64e0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1600428877878-1a0fd85beda8?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1643379850274-77d2e3703ef9?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1643747394944-89b11e7fb616?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619166855062-f63c187def3d?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1672062519683-b1812a949afc?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1620756236308-65c3ef5d25f3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1709495224788-47c4f0ee5868?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1699293679015-14bb8c66b34f?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1699293679149-82215bb7501b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1638301868496-43577744a46c?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1772090830289-7699ce4ed388?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Blush": ["https://images.unsplash.com/photo-1712637000028-d2200fe99020?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1712636999106-f8b51d273565?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Perfume": ["https://images.unsplash.com/photo-1541643600914-78b084683601?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1622618991746-fe6004db3a47?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615634260167-c8cdede054de?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1557170334-a9632e77c6e4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1594125311687-3b1b3eafa9f4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1613521140785-e85e427f8002?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615160460524-432433ba1b8f?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1608721279136-cd41b752fa41?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615160460366-2c9a41771b51?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1624613533305-28d421d70875?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Palette": ["https://images.unsplash.com/photo-1596704017254-9b121068fb31?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1533562389935-457b1ae48a39?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1625094640367-05f84293fe42?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1547934659-7fa699ef3ce0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1594903696739-2551e8c2d0f1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1583931537180-7d26921260e4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1548954638-082b560e0a66?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1533562530973-424ab36f1448?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1768983224486-b4dcd179b4a5?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1583241800698-e8ab01830a07?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Moisturizer": ["https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1580870069867-74c57ee1bb07?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619451334792-150fd785ee74?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543668687-624e058c367c?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1629732047847-50219e9c5aef?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1556227834-09f1de7a7d14?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543668676-ea8241cb3886?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615900119312-2acd3a71f3aa?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1597931752949-98c74b5b159f?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1629732097571-b042b35aa3ed?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543668646-e81cda0890f3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1598460880248-71ec6d2d582b?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Foundation": ["https://images.unsplash.com/photo-1557205465-f3762edea6d3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1627885793933-584e53987c14?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1633171036157-78d53387fdc0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1623143445418-40c192fa3d11?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1531646317777-0619c7c5d1d3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1515688594390-b649af70d282?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1718210719980-1f159546aeb2?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1566733015703-b89a6389ff18?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1560879311-370fd4561a0d?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1577036251102-9cf1285e487a?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1530863138121-03aea5f46fd4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512207683547-2631a3798786?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Mascara": ["https://images.unsplash.com/photo-1619406266880-7e130b6c65c0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619168213439-8af6b0fd5956?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512207128881-1baee87126fb?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214499943-07647378b067?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Lipstick": ["https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1626895872564-b691b6877b83?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1586495777744-4413f21062fa?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619352520578-8fefbfa2f904?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1542452255191-c85a98f2c5d1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1617422275558-e5f616302690?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1571646034647-52e6ea84b28c?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Eyeliner": ["https://images.unsplash.com/photo-1622336889416-8d790ad807d7?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1597225281099-88c45ee7fc2b?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Highlighter": ["https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1625093525885-282384697917?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Brushes": ["https://images.unsplash.com/photo-1596462502278-27bfdc403348?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Contour": ["https://images.unsplash.com/photo-1512207855369-643452a63d46?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1590156424570-698d124ec7dd?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Primer": ["https://images.unsplash.com/photo-1710410815589-dd83514104d0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1704297004675-b2532b947c65?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Nail Paint": ["https://images.unsplash.com/photo-1512207046665-7592bb0ce5e6?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1599948128020-9a44505b0d1b?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Liquid Blush": ["https://images.unsplash.com/photo-1575686717697-f43bd36e74c2?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1701271482230-5ecaec3cd3e1?fm=jpg&q=90&w=1200&auto=format&fit=crop"], "Beauty / Face Powder": ["https://images.unsplash.com/photo-1560130055-e3306e04884b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1503236823255-94609f598e71?fm=jpg&q=90&w=1200&auto=format&fit=crop"]}, "master": ["https://images.unsplash.com/photo-1503236823255-94609f598e71?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512207046665-7592bb0ce5e6?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512207128881-1baee87126fb?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512207683547-2631a3798786?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512207855369-643452a63d46?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1515688594390-b649af70d282?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1530863138121-03aea5f46fd4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1531646317777-0619c7c5d1d3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1533562389935-457b1ae48a39?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1533562530973-424ab36f1448?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1541643600914-78b084683601?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1542452255191-c85a98f2c5d1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1547934659-7fa699ef3ce0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1548954638-082b560e0a66?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1556227834-09f1de7a7d14?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1557170334-a9632e77c6e4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1557205465-f3762edea6d3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1560130055-e3306e04884b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1560879311-370fd4561a0d?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1566733015703-b89a6389ff18?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1571646034647-52e6ea84b28c?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1575686717697-f43bd36e74c2?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1577036251102-9cf1285e487a?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1580870069867-74c57ee1bb07?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1583241800698-e8ab01830a07?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1583931537180-7d26921260e4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1586495777744-4413f21062fa?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1590156424570-698d124ec7dd?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1594125311687-3b1b3eafa9f4?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1594903696739-2551e8c2d0f1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1596462502278-27bfdc403348?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1596704017254-9b121068fb31?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1597225281099-88c45ee7fc2b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1597931752949-98c74b5b159f?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1598460880248-71ec6d2d582b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1599948128020-9a44505b0d1b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1600428877878-1a0fd85beda8?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1608721279136-cd41b752fa41?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1613521140785-e85e427f8002?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615160460366-2c9a41771b51?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615160460524-432433ba1b8f?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615634260167-c8cdede054de?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1615900119312-2acd3a71f3aa?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1617422275558-e5f616302690?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619166855062-f63c187def3d?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619168213439-8af6b0fd5956?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619352520578-8fefbfa2f904?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619406266880-7e130b6c65c0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1619451334792-150fd785ee74?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1620756236308-65c3ef5d25f3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1622336889416-8d790ad807d7?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1622618991746-fe6004db3a47?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1623143445418-40c192fa3d11?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1624613533305-28d421d70875?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1625093525885-282384697917?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1625094640367-05f84293fe42?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1626895872564-b691b6877b83?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1627885793933-584e53987c14?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1629732047847-50219e9c5aef?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1629732097571-b042b35aa3ed?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214499943-07647378b067?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1633171036157-78d53387fdc0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1638301868496-43577744a46c?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1643379850274-77d2e3703ef9?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1643747394944-89b11e7fb616?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1672062519683-b1812a949afc?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1696025522422-aa9a74e4f3d5?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1699293679015-14bb8c66b34f?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1699293679149-82215bb7501b?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1701271482230-5ecaec3cd3e1?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1704297004675-b2532b947c65?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1709495224788-47c4f0ee5868?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1710410815589-dd83514104d0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1712636999106-f8b51d273565?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1712637000028-d2200fe99020?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1718210719980-1f159546aeb2?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543668646-e81cda0890f3?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543668676-ea8241cb3886?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543668687-624e058c367c?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1748543669178-efd3de4e64e0?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1768983224486-b4dcd179b4a5?fm=jpg&q=90&w=1200&auto=format&fit=crop", "https://images.unsplash.com/photo-1772090830289-7699ce4ed388?fm=jpg&q=90&w=1200&auto=format&fit=crop"]};
+  const CATEGORY_POOLS = IMAGE_POOLS_DATA.pools;
+  const MASTER_IMAGE_POOL = IMAGE_POOLS_DATA.master;
+
+  // Ensures no two products in the currently displayed set show the same image.
+  function dedupeImages(items) {
+    const used = new Set();
+    return items.map((item) => {
+      let img = item.image_url;
+      if (!img) return item;
+      if (!used.has(img)) {
+        used.add(img);
+        return item;
+      }
+      const catPool = CATEGORY_POOLS[item.category] || [];
+      let replacement = catPool.find((u) => !used.has(u));
+      if (!replacement) {
+        // Category pool exhausted — fall back to any unused image site-wide
+        // rather than showing an obvious duplicate photo.
+        replacement = MASTER_IMAGE_POOL.find((u) => !used.has(u));
+      }
+      if (replacement) {
+        used.add(replacement);
+        return Object.assign({}, item, { image_url: replacement });
+      }
+      used.add(img);
+      return item;
+    });
+  }
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function attachTilt(card) {
+    if (prefersReducedMotion) return;
+    const maxTilt = 10; // degrees, more pronounced
+    card.addEventListener('mouseenter', () => {
+      card.classList.add('tilting');
+    });
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;  // 0..1
+      const py = (e.clientY - rect.top) / rect.height;  // 0..1
+      const rotateY = (px - 0.5) * maxTilt * 2;
+      const rotateX = (0.5 - py) * maxTilt * 2;
+      card.style.transform = `translateY(-8px) scale(1.03) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      const glare = card.querySelector('.glare');
+      if (glare) {
+        glare.style.setProperty('--gx', `${px * 100}%`);
+        glare.style.setProperty('--gy', `${py * 100}%`);
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('tilting');
+      card.style.transform = '';
+    });
+  }
+
+  function attachRingParallax() {
+    const stage = document.getElementById('ringStage');
+    if (!stage || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    stage.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      stage.style.transform = `rotateX(${py * -10}deg) rotateY(${px * 14}deg)`;
+    });
+    stage.addEventListener('mouseleave', () => { stage.style.transform = ''; });
+  }
+
+  function getCart() {
+    try {
+      return JSON.parse(sessionStorage.getItem(CART_KEY) || "[]");
+    } catch { return []; }
+  }
+
+  function setCart(items) {
+    sessionStorage.setItem(CART_KEY, JSON.stringify(items));
+    renderCartCount();
+  }
+
+  function addToCart(product) {
+    const cart = getCart();
+    cart.push({ product_id: product.product_id, name: product.name, price: product.price });
+    setCart(cart);
+  }
+
+  function renderCartCount() {
+    const count = getCart().length;
+    const el = document.getElementById('cartCount');
+    if (!el) return;
+    el.textContent = count;
+    el.classList.remove('bump');
+    void el.offsetWidth; // restart animation
+    el.classList.add('bump');
+  }
+
+  function getSessionClicks() {
+    try {
+      return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "[]");
+    } catch { return []; }
+  }
+
+  function setSessionClicks(ids) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(ids.slice(-10)));
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem(SESSION_KEY);
+    renderSessionChips();
+    fetchRecommendations();
+  }
+
+  function renderSessionChips() {
+    const ids = getSessionClicks();
+    const el = document.getElementById('sessionChips');
+    if (ids.length === 0) {
+      el.innerHTML = `<span class="session-empty">Click any product below to build your session — recommendations adapt in real time.</span>`;
+      return;
+    }
+    el.innerHTML = ids.map(pid => {
+      const p = window.__productCache && window.__productCache[pid];
+      const img = p && p.image_url ? `<img src="${p.image_url}" alt="" />` : (pid + '').slice(-2);
+      return `<div class="session-chip" title="Product ${pid}">${img}</div>`;
+    }).join('');
+  }
+
+  function onProductClick(pid, product) {
+    window.__productCache = window.__productCache || {};
+    window.__productCache[pid] = product;
+    const ids = getSessionClicks();
+    ids.push(pid);
+    setSessionClicks(ids);
+    renderSessionChips();
+    openProductModal(product);
+    fetchRecommendations();
+  }
+
+  let __modalProduct = null;
+
+  function openProductModal(product) {
+    __modalProduct = product;
+    const overlay = document.getElementById('modalOverlay');
+    const imgWrap = document.getElementById('modalImage');
+    const addBtn = document.getElementById('modalAddBtn');
+
+    imgWrap.innerHTML = product.image_url
+      ? `<img src="${product.image_url}" alt="${product.name || ''}" />`
+      : '';
+    document.getElementById('modalCategory').textContent = product.category || 'Beauty';
+    document.getElementById('modalName').textContent = product.name || ('Product ' + product.product_id);
+    document.getElementById('modalBrand').textContent = product.brand ? product.brand : '';
+    document.getElementById('modalBrand').style.display = product.brand ? '' : 'none';
+    document.getElementById('modalPrice').textContent = `$${(product.price ?? 0).toFixed(2)}`;
+    document.getElementById('modalScore').textContent = `match ${(product.score ?? 0).toFixed(2)}`;
+
+    const detailRows = [];
+    detailRows.push(`<div class="modal-detail-row"><span>Product ID</span><span>${product.product_id}</span></div>`);
+    if (product.category) detailRows.push(`<div class="modal-detail-row"><span>Category</span><span>${product.category}</span></div>`);
+    if (product.brand) detailRows.push(`<div class="modal-detail-row"><span>Brand</span><span>${product.brand}</span></div>`);
+    document.getElementById('modalDetails').innerHTML = detailRows.join('');
+
+    addBtn.textContent = 'Add to Cart';
+    addBtn.classList.remove('added');
+
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    __modalProduct = null;
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeProductModal);
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') closeProductModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeProductModal();
+  });
+  document.getElementById('modalAddBtn').addEventListener('click', () => {
+    if (!__modalProduct) return;
+    addToCart(__modalProduct);
+    const btn = document.getElementById('modalAddBtn');
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = 'Add to Cart';
+      btn.classList.remove('added');
+    }, 1200);
+  });
+
+  async function fetchRecommendations() {
+    const userId = document.getElementById('userId').value.trim();
+    const count = document.getElementById('count').value || 5;
+    const grid = document.getElementById('grid');
+    const status = document.getElementById('status');
+    const resultsHead = document.getElementById('resultsHead');
+    const resultsMeta = document.getElementById('resultsMeta');
+    const resultsTitle = document.getElementById('resultsTitle');
+    const btn = document.getElementById('fetchBtn');
+
+    if (!userId) {
+      status.textContent = "Enter a customer ID first.";
+      status.className = "visible error";
+      return;
+    }
+
+    const recentIds = getSessionClicks();
+    const recentParam = recentIds.length ? `&recent=${recentIds.join(',')}` : '';
+
+    grid.innerHTML = "";
+    resultsHead.classList.remove('visible');
+    status.textContent = "Fetching recommendations…";
+    status.className = "visible";
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`${API_BASE}/recommend/${encodeURIComponent(userId)}?n=${count}${recentParam}`);
+
+      let data;
+      if (res.status === 404) {
+        const csRes = await fetch(`${API_BASE}/recommend/cold-start?n=${count}${recentParam}`);
+        data = await csRes.json();
+        resultsTitle.textContent = "Popular picks to get you started";
+      } else if (!res.ok) {
+        throw new Error(`Server responded with ${res.status}`);
+      } else {
+        data = await res.json();
+        resultsTitle.textContent = recentIds.length ? "Because of what you're browsing" : "Recommended for you";
+      }
+
+      status.className = "";
+      status.textContent = "";
+
+      if (!data.recommendations || data.recommendations.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No recommendations returned for this customer.</div>`;
+        btn.disabled = false;
+        return;
+      }
+
+      resultsMeta.textContent = `Customer ${data.user_id} · ${data.recommendations.length} items`;
+      resultsHead.classList.add('visible');
+
+      window.__productCache = window.__productCache || {};
+
+      data.recommendations = dedupeImages(data.recommendations);
+
+      data.recommendations.forEach((item) => {
+        window.__productCache[item.product_id] = item;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => onProductClick(item.product_id, item);
+        const imgTag = item.image_url ? `<img src="${item.image_url}" alt="${item.name || ''}" />` : '';
+        card.innerHTML = `
+          <div class="thumb">${imgTag}<div class="glare"></div></div>
+          <div class="body">
+            <div class="category">${item.category || 'Beauty'}</div>
+            <div class="name">${item.name || ('Product ' + item.product_id)}</div>
+            <div class="meta">
+              <span class="price">$${(item.price ?? 0).toFixed(2)}</span>
+              <span class="score">match ${item.score.toFixed(2)}</span>
+            </div>
+            <button class="add-to-cart" type="button">Add to Cart</button>
+          </div>
+        `;
+        const cartBtn = card.querySelector('.add-to-cart');
+        cartBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(item);
+          cartBtn.textContent = 'Added ✓';
+          cartBtn.classList.add('added');
+          setTimeout(() => {
+            cartBtn.textContent = 'Add to Cart';
+            cartBtn.classList.remove('added');
+          }, 1200);
+        });
+        grid.appendChild(card);
+        attachTilt(card);
+      });
+
+    } catch (err) {
+      status.innerHTML = `Couldn't reach the recommendation API. Is <code>uvicorn main:app --reload</code> running at <code>${API_BASE}</code>?`;
+      status.className = "visible error";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderSessionChips();
+    renderCartCount();
+    attachRingParallax();
+    fetchRecommendations();
+
+    const userIdInput = document.getElementById('userId');
+    const countInput = document.getElementById('count');
+    userIdInput.addEventListener('input', () => {
+      const randomCount = Math.floor(Math.random() * (20 - 5 + 1)) + 5; // 5..20
+      countInput.value = randomCount;
+    });
+  });
+</script>
+</body>
+</html>

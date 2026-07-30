@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    container_name: sephora-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    restart: unless-stopped
+    # Uncomment when you add Redis/Postgres to the stack:
+    # depends_on:
+    #   - redis
+    #   - postgres
+
+  frontend:
+    image: nginx:alpine
+    container_name: sephora-frontend
+    ports:
+      - "5500:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: sephora-redis
+  #   ports:
+  #     - "6379:6379"
+
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: sephora-postgres
+  #   environment:
+  #     POSTGRES_USER: sephora
+  #     POSTGRES_PASSWORD: sephora
+  #     POSTGRES_DB: sephora_recs
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:
